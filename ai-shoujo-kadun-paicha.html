@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI少女卡顿怎么解决：载入特别慢、未响应与 VR 模式下掉帧的排查顺序</title>
+<meta name="description" content="AI少女卡顿怎么解决：载入特别慢、未响应与 VR 模式下掉帧的排查顺序">
+<link rel="canonical" href="https://wailianbot1.github.io/czdingyu-cn/ai-shoujo-kadun-paicha.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/czdingyu-cn/">资料笔记</a></p>
+<h1>AI少女卡顿怎么解决：载入特别慢、未响应与 VR 模式下掉帧的排查顺序</h1>
+<p>不少人在 PC 上运行 AI少女 时，会遇到双击启动后要等很久才出画面、读条时窗口变成「未响应」、进入场景后帧率忽高忽低的情况。开启 VR 模式以后，因为要同时渲染左右眼画面，这些问题往往更明显。百度下拉里「ai少女卡顿解决方法」「ai少女卡顿优化」「ai少女卡顿载入特别慢」「ai少女未响应卡顿」「ai少女解决卡帧」都排在前面，说明这是一类高频问题。下面按从易到难的顺序，整理一份可以逐条对照的排查清单。</p>
+<h2>一、先判断卡顿发生在哪个阶段</h2>
+<p>排查之前，先分清卡顿出现的位置，不同阶段对应的原因差别很大：</p>
+<ul><li>启动阶段卡住：多半和硬盘读取速度、杀毒软件扫描、运行库缺失有关。</li><li>读档或切换场景时卡住：多半和角色卡数量、服装与插件数量、内存占用有关。</li><li>运行过程中持续掉帧：多半和画质设置、显卡性能、后台程序有关。</li><li>只在 VR 模式下掉帧：除了上面几点，还要看 SteamVR 渲染分辨率和串流设置。</li></ul>
+<p>把阶段分清楚，可以避免一上来就重装游戏，浪费时间。</p>
+<h2>二、启动和载入特别慢</h2>
+<ol><li>把游戏目录放到固态硬盘。整合包里往往有大量小文件，放在机械硬盘上，启动和读档时间会明显变长。</li><li>检查杀毒软件是否在实时扫描游戏目录。每次启动都扫描几千个文件，会让载入时间成倍增加。可以把游戏目录加入信任列表，前提是确认文件来源可靠。</li><li>确认路径不要太深，也不要放在需要同步的云盘目录里。云盘同步会在后台反复读写文件，拖慢加载。</li><li>检查是否缺少常用运行库。缺少运行库时，部分插件初始化失败，可能表现为长时间无响应。</li><li>第一次启动时，部分插件需要生成缓存，会比之后的启动慢一些，可以多等一会儿再判断。</li></ol>
+<h2>三、读档时未响应</h2>
+<ul><li>角色卡和服装文件太多时，游戏在读取列表阶段会占用较多内存和时间。把暂时不用的角色卡移到单独的备份文件夹，只保留常用的几张。</li><li>后台同时开着浏览器、下载工具、录屏软件时，内存容易不够用。关掉不必要的后台程序再试。</li><li>插件之间有冲突时，也可能在读档阶段卡住。可以先把插件目录整体移出，用较少插件的环境测试，再分批放回，找出引起问题的插件。</li><li>如果未响应之后又能恢复，通常只是加载慢；如果一直无法恢复，就要考虑文件损坏或版本不匹配。</li></ul>
+<h2>四、VR 模式下掉帧</h2>
+<p>VR 模式需要稳定的高帧率，掉帧不仅影响画面，还容易让人头晕。可以按下面的顺序调整：</p>
+<ol><li>在游戏设置里降低阴影质量、抗锯齿和后处理效果，优先保证帧率稳定。</li><li>在 SteamVR 设置里把渲染分辨率先调回 100%，再根据显卡余量逐步提高。</li><li>在显卡控制面板中，确认游戏使用的是独立显卡，电源管理模式设为高性能。</li><li>更新显卡驱动后，第一次进入游戏可能会重新生成着色器缓存，短时间内会卡顿，等缓存生成完再看。</li><li>使用 Pico 4 或 Quest 3 串流时，网络不稳也会表现为卡顿。电脑尽量用网线连接路由器，头显连接 5GHz 频段。</li></ol>
+<p>AI少女 VR 补丁的版本对应和操作方式，可以参考 <a href="https://czdingyu.cn/illusion/ai-shoujo-vr.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=r31">AI少女 VR 补丁怎么用</a>。</p>
+<h2>五、和其他作品一起排查</h2>
+<p>如果同一台电脑上还玩 Honey Select 2 或 PlayHome 的 VR 模式，很多排查思路是通用的：先看硬盘和内存，再看插件冲突，最后看画质和串流。相关页面：</p>
+<ul><li><a href="https://czdingyu.cn/illusion/ai-shoujo-kadun.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=r31">AI少女卡顿怎么解决：载入特别慢、未响应、掉帧按顺序排查</a></li><li><a href="https://czdingyu.cn/illusion/playhome-vr.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=r31">PlayHome VR 补丁怎么用：启动顺序、手柄没反应和画面比例不对的排查</a></li><li><a href="https://czdingyu.cn/illusion/hs2-vr-baiping.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=r31">HS2 VR 白屏怎么办：进 VR 只有声音没画面的排查顺序</a></li><li><a href="https://czdingyu.cn/guide/pico4-steamvr.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=r31">Pico 4 连 SteamVR：连不上、未检测到头显、手柄不能用怎么办</a></li><li><a href="https://czdingyu.cn/illusion/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=r31">i 社 VR 游戏大全</a></li></ul>
+<h2>六、小结</h2>
+<p>卡顿排查的关键是先定位阶段，再按「硬盘与内存 → 插件冲突 → 画质与串流」的顺序逐项排除。每次只改一个设置，改完再测试，才能知道到底是哪一项起了作用。</p>
+<p>本文整理的内容与 ILLUSION、ILLGAMES 无隶属关系。文中提到的作品仅 PC，无手机版，请在 Windows 电脑上使用。更多 PC 端作品资料可访问 <a href="https://illusiong.com?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">https://illusiong.com?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219</a>。</p>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HS2 VR 控制器配置与操作排查：手柄用不了、菜单呼不出、按键错位怎么办</title>
+<meta name="description" content="HS2 VR 控制器配置与操作排查：手柄用不了、菜单呼不出、按键错位怎么办">
+<link rel="canonical" href="https://wailianbot1.github.io/czdingyu-cn/hs2-vr-caozuo-paicha.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/czdingyu-cn/">资料笔记</a></p>
+<h1>HS2 VR 控制器配置与操作排查：手柄用不了、菜单呼不出、按键错位怎么办</h1>
+<p>Honey Select 2 进入 VR 模式以后，玩家最常问的就是怎么操作。百度下拉里「hs2vr控制器配置」「hs2 vr操作方式」「hs2vr手柄操作」「hs2vr手柄用不了」「HS2的VR模式需要什么设备」「hs2怎么用vr玩」都排在前面。很多时候设备本身没有坏，只是模式、按键绑定或串流映射没有对上。下面按顺序整理 HS2 VR 控制器配置和常见操作问题的排查方法。</p>
+<h2>一、HS2 的 VR 方式先分清</h2>
+<p>Honey Select 2 没有内置 VR 功能，VR 玩法主要靠整合版本里预装的 VR 插件，或者另外安装的社区 VR 插件。不同方式的菜单样式、按键和配置文件位置可能不同，所以先确认自己用的是哪一种，再去看对应说明。混用两种方式的教程，是按键对不上的常见原因。</p>
+<p>设备方面，需要一台能运行 SteamVR 的电脑和一副 PC VR 头显，或者通过串流连接电脑的一体机头显，例如 Quest 3、Pico 4。想用手柄操作，还需要配套的手柄，并且手柄要能被 SteamVR 识别。</p>
+<h2>二、坐姿键鼠模式和站姿手柄模式</h2>
+<p>社区 VR 插件一般提供两种操作模式：</p>
+<ul><li>坐姿（键鼠）模式：头显只负责显示画面，操作和桌面版一样用鼠标键盘，菜单悬浮在眼前。没有手柄、只想先看看效果的人，用这种模式最省事。</li><li>站姿（手柄）模式：界面多半挂在手柄上，用另一只手的射线点选，可以走动和调整视角，需要手柄追踪正常。</li></ul>
+<p>两种模式之间通常用快捷键切换，常见的是连续按两次 Ctrl+C；默认进入哪一种模式，写在插件的配置文件里，常见文件名为 VRSettings.xml。不同插件版本的按键可能不同，以你手上插件的说明为准。两种模式的详细区别见 <a href="https://czdingyu.cn/illusion/hs2-vr-caozuo.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=r37">HS2 VR 怎么操作：坐姿键鼠和站姿手柄两种模式</a>。</p>
+<h2>三、手柄用不了的排查顺序</h2>
+<ol><li>看当前是不是坐姿模式。坐姿模式本来就用键鼠，这时手柄没有反应是正常的，切换到站姿模式再试。</li><li>打开 SteamVR 的状态小窗口，看手柄图标是否亮着。图标灰色或闪烁，说明手柄没电、超出追踪范围或被遮挡，先充电、重新配对。</li><li>检查 SteamVR 的控制器绑定。给当前游戏选择默认绑定；以前自定义过绑定，或者换过不同品牌的头显，按键很容易错位。</li><li>确认手柄型号对应的按键名称。不同手柄的 A、B、X、Y 和菜单键位置不同，照着别的手柄的教程按可能找不到对应键。</li><li>使用串流的用户，检查串流软件是否开启手柄映射，映射方案是否正确。映射没开时，电脑端看不到手柄。</li><li>重启 SteamVR 和游戏。仍然不行时，备份插件配置文件，再重新安装 VR 插件测试。</li></ol>
+<h2>四、菜单呼不出来</h2>
+<p>菜单呼不出来时，先确认手柄在头显里看得见、追踪稳定，再试插件说明里的菜单键，常见是扳机配合 B 或 Y。如果菜单出现在身后或视野边缘，转动身体或重新居中视角，通常就能看到。站姿模式下，握把键有时用来把菜单固定或收回，按错键也可能让菜单看起来「消失」。</p>
+<h2>五、鼠标点空、滚轮用不了</h2>
+<p>坐姿模式下，VR 里的鼠标操作依赖电脑上的系统鼠标位置。指针跑出了游戏窗口，点击和滚轮就会落空。SteamVR 的状态小窗口或其他程序窗口盖在游戏窗口上面时，也会出现点空。处理方法：</p>
+<ul><li>关掉或挪开盖在游戏窗口上的窗口。</li><li>把游戏改成全屏运行，再点一下游戏窗口让它获得焦点。</li><li>还是不行，就切换到站姿模式用手柄射线操作，或者重启游戏后再试。</li></ul>
+<h2>六、进入 VR 后白屏</h2>
+<p>百度下拉里「hs2打开vr白屏」也常被搜索。白屏常见于启动顺序不对、显卡驱动过旧、串流连接不稳定。建议先打开 SteamVR，确认头显已经连接并显示正常，再启动游戏；然后更新显卡驱动；串流用户先确认串流画面本身没有问题。详细步骤见 <a href="https://czdingyu.cn/illusion/hs2-vr-baiping.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=r37">HS2 打开 VR 白屏排查</a>。</p>
+<h2>七、串流和 SteamVR 报错</h2>
+<ul><li>Quest 3 Steam Link 连不上或打不开：确认头显和电脑在同一个局域网，电脑端已开启远程串流，优先使用 5GHz 无线网络。</li><li>Pico 4 串流模糊、花屏、卡顿：适当降低码率和渲染分辨率，关闭占用网络和显卡的后台程序。</li><li>SteamVR 出现重大错误 108：在 Steam 中验证 SteamVR 文件完整性，更新显卡驱动，检查 OpenXR 运行环境设置，再重启电脑。</li></ul>
+<p>串流设置的完整说明见 <a href="https://czdingyu.cn/guide/pico4-steamvr.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=r37">Pico 4 串流 SteamVR 教程</a>。</p>
+<h2>八、相关页面</h2>
+<ul><li><a href="https://czdingyu.cn/illusion/hs2-vr.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=r37">Honey Select 2 VR 怎么玩</a></li><li><a href="https://czdingyu.cn/illusion/ai-shoujo-kadun.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=r37">AI少女 VR 卡顿排查</a></li><li><a href="https://czdingyu.cn/illusion/playhome-vr.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=r37">PlayHome VR 怎么开</a></li><li><a href="https://czdingyu.cn/meltynight/meltynight-vr-caozuo.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=r37">MeltyNight VR 怎么玩</a></li><li><a href="https://czdingyu.cn/illusion/ishe-zhongwen.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=r37">i 社游戏中文设置</a></li></ul>
+<p>更多 i 社 VR 游戏的整合版本见 <a href="https://illusiong.com/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=r37">illusiong.com</a>。</p>
+<p>说明：本文提到的游戏均为 PC 游戏，仅 PC，无手机版。本文与 ILLUSION、ILLGAMES 无隶属关系，游戏名称与图片版权归原厂商及原作者所有。</p>
+</body>
+</html>

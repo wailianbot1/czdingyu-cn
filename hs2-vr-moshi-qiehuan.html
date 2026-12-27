@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HS2 VR 坐姿键鼠和站姿手柄模式怎么切换：模式区别、切换后按键错位与鼠标点空排查</title>
+<meta name="description" content="HS2 VR 坐姿键鼠和站姿手柄模式怎么切换：模式区别、切换后按键错位与鼠标点空排查">
+<link rel="canonical" href="https://wailianbot1.github.io/czdingyu-cn/hs2-vr-moshi-qiehuan.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/czdingyu-cn/">资料笔记</a></p>
+<h1>HS2 VR 坐姿键鼠和站姿手柄模式怎么切换：模式区别、切换后按键错位与鼠标点空排查</h1>
+<p>百度下拉里能看到「hs2 vr操作方式」「hs2vr手柄操作」「hs2vr怎么操作」，Bing 下拉里有「hs2vr模式怎么操作」「hs2vr操作」「hs2vr模式没有角色」。Honey Select 2 的 VR 模式常见两种操作方式：坐姿用键鼠，站姿用手柄。两种模式的按键和视角控制不一样，切换以后如果还按原来的习惯操作，就会出现菜单呼不出、鼠标点空、滚轮用不了等情况。这篇专门讲两种模式的区别、怎么切换，以及切换后常见的操作问题。</p>
+<h2>一、两种模式分别适合什么情况</h2>
+<ul><li>坐姿键鼠模式：坐在电脑前，用鼠标控制视角和点选，键盘负责移动。适合空间小、不想站着玩，或者手柄暂时不能用的时候。</li><li>站姿手柄模式：站着或在房间范围内活动，头部转动决定视角，手柄负责移动、转向和点选。适合有一定活动空间、希望用手直接互动的时候。</li></ul>
+<p>两种模式都能进入 VR，差别在输入方式。先确定自己打算怎么玩，再选择对应模式。操作说明见 <a href="https://czdingyu.cn/illusion/hs2-vr-caozuo.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=r44">HS2 VR 怎么操作</a>。</p>
+<h2>二、怎么切换模式</h2>
+<p>切换方式取决于所使用的 VR 插件或整合版本，常见做法有：</p>
+<ol><li>在游戏启动前的设置或启动选项里选择坐姿或站姿。</li><li>进入游戏后，在 VR 插件的菜单里切换操作模式。</li><li>修改插件配置文件里的模式选项，保存后重新启动游戏。</li></ol>
+<p>切换后建议重启一次游戏，确认新模式已经生效。如果切换后操作没有变化，多半是改错了配置文件，或者游戏没有重新读取设置。</p>
+<h2>三、切换后菜单呼不出来</h2>
+<p>从键鼠模式切到手柄模式后，原来用鼠标点的菜单，需要改用手柄按键呼出：</p>
+<ul><li>查看当前插件的手柄按键说明，确认哪个键打开菜单。</li><li>确认手柄已被 SteamVR 识别，电量充足。</li><li>菜单可能出现在视野边缘或身后，转头找一下。</li><li>如果手柄射线没有显示，先重启 SteamVR，让手柄重新定位。</li></ul>
+<p>从手柄模式切回键鼠模式后，如果还在等手柄菜单，也会以为菜单坏了。先确认当前模式。</p>
+<h2>四、鼠标点空、点不到按钮</h2>
+<p>坐姿模式下鼠标点不到按钮，常见原因有：</p>
+<ol><li>游戏窗口没有焦点。点一下游戏窗口再操作。</li><li>鼠标指针和画面里的指向不一致。检查是否开启了窗口缩放，或者显示器缩放比例不是 100%。</li><li>当前其实处在手柄模式，鼠标输入没有被采用。切回坐姿键鼠模式。</li><li>有其他窗口或叠加层盖在游戏上，拦截了点击。</li></ol>
+<h2>五、HS2VR 模式下滚轮用不了</h2>
+<p>Bing 和百度下拉里都能看到「HS2VR模式下滚轮用不了」。滚轮在部分 VR 插件里被用来调整距离或切换选项，如果滚轮没有反应：</p>
+<ul><li>确认鼠标位于游戏窗口内，并且窗口有焦点。</li><li>查看插件说明，确认当前模式下滚轮是否有对应功能。有的模式把滚轮功能改到了手柄摇杆上。</li><li>检查鼠标驱动或系统设置是否把滚轮改成了其他功能。</li><li>重启游戏后再试。</li></ul>
+<h2>六、模式切换和白屏不要混在一起排查</h2>
+<p>如果切换模式后直接白屏或进不去，问题多半不在模式本身，而在启动顺序或 SteamVR 状态。先确认 SteamVR 已打开、头显已连接，再按启动顺序重新进入。白屏排查见 <a href="https://czdingyu.cn/illusion/hs2-vr-baiping.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=r44">HS2 VR 白屏排查</a>。</p>
+<h2>七、相关页面</h2>
+<ul><li><a href="https://czdingyu.cn/illusion/hs2-vr-caozuo.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=r44">HS2 VR 怎么操作</a></li><li><a href="https://czdingyu.cn/illusion/hs2-vr.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=r44">Honey Select 2 VR 怎么玩</a></li><li><a href="https://czdingyu.cn/meltynight/meltynight-vr-caozuo.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=r44">MeltyNight VR 怎么玩</a></li><li><a href="https://czdingyu.cn/illusion/playhome-vr.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=r44">PlayHome VR 补丁怎么用</a></li><li><a href="https://czdingyu.cn/illusion/ai-shoujo-kadun.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=r44">AI少女卡顿怎么解决</a></li><li><a href="https://czdingyu.cn/doujin-vr/vr-xuni-nvyou.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=r44">VR 虚拟女友类作品有哪些</a></li></ul>
+<p>更多 i 社 VR 游戏的整合版本见 <a href="https://illusiong.com/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=r44">illusiong.com</a>。</p>
+<p>说明：本文提到的游戏均为 PC 游戏，仅 PC，无手机版。本文与 ILLUSION、ILLGAMES 无隶属关系，游戏名称与图片版权归原厂商及原作者所有。</p>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI少女内存占用高、玩久了越来越慢怎么办：任务管理器观察与人物卡、MOD 分批排查</title>
+<meta name="description" content="AI少女内存占用高、玩久了越来越慢怎么办：任务管理器观察与人物卡、MOD 分批排查">
+<link rel="canonical" href="https://wailianbot1.github.io/czdingyu-cn/ai-shoujo-neicun-zhanyong.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/czdingyu-cn/">资料笔记</a></p>
+<h1>AI少女内存占用高、玩久了越来越慢怎么办：任务管理器观察与人物卡、MOD 分批排查</h1>
+<p>AI少女刚启动时还算流畅，连续读取几个存档、切换几次场景之后，画面开始一顿一顿，切换到桌面也很迟缓。这种随时间加重的卡顿，值得看看内存和显存的使用情况。下面介绍怎样用 Windows 自带的任务管理器观察，再通过分批调整找到占用较多的内容。</p>
+<h2>先记录三个时间点的数据</h2>
+<p>启动游戏前，按 Ctrl+Shift+Esc 打开任务管理器，在性能页面记下内存的使用量。然后启动游戏，停在主菜单记录一次；再读取平时常玩的存档，进入岛屿后记录一次。这样能看出内存主要是在启动时增加，还是在读取特定存档时增加。</p>
+<p>任务管理器的进程列表默认不一定显示显存相关的列。可以在「详细信息」里右键点击列标题，添加需要的 GPU 项目。性能页面也能分别查看每块显卡的专用 GPU 内存。不要只看某一个瞬间的数值，读取场景时短暂升高很常见，重点是读取完成后是否仍然居高不下。</p>
+<h2>区分内存不足和其他卡顿</h2>
+<p>内存接近用满时，系统会把一部分数据转到硬盘上的虚拟内存，表现往往是整个电脑都变慢，连切换窗口都要等一会儿。只是进入岛屿后帧数低，而内存还有余量，则更可能与画质有关，可以先把阴影和后处理调低一档。只在 VR 模式下卡顿的，先把头显渲染倍率放回 1.0。几种卡顿的区分见 <a href="https://czdingyu.cn/illusion/ai-shoujo-kadun.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=r49">AI少女卡顿排查</a>。</p>
+<h2>关闭不必要的后台程序</h2>
+<p>录屏软件、开着很多标签页的浏览器，以及同步网盘都会占用内存和显存。测试前先关闭这些程序，再用同一个存档比较。Windows 后台更新或安全软件进行全盘检查时，也会拖慢读取，可以等这些任务结束后再测试，不必为了游戏长期关闭安全防护。</p>
+<h2>分批移走暂时不用的内容</h2>
+<p>如果关闭后台后改善不大，退出游戏并备份存档。然后把暂时不用的人物卡从 UserData\chara 移到游戏目录以外的备份文件夹，把暂时不用的 zipmod 从 mods 目录里移走。是移动而不是删除，测试完成后可以随时放回。</p>
+<p>一次移走全部内容，虽然容易看到变化，却不知道具体是哪一部分造成的。建议分成几批，每批移动后读取同一个存档，记录载入时间和内存占用。存档或人物卡依赖某些 MOD，移走后可能出现缺少部件的情况，只要把对应文件放回即可恢复。</p>
+<h2>查看插件日志</h2>
+<p>每次启动后，BepInEx 目录下的 LogOutput.log 会记录插件的运行信息。反复出现同一插件报错时，先备份，再临时停用这个插件测试。最近新装翻译插件后才变慢的，核对该插件与游戏版本是否匹配，中文显示相关问题见 <a href="https://czdingyu.cn/illusion/ishe-zhongwen.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=r49">i社游戏中文说明</a>。</p>
+<h2>保持一个方便复现的测试环境</h2>
+<p>把游戏放在固态硬盘上，安装路径尽量使用英文。测试时固定使用同一个存档和同一组画质设置，结果才有可比性。长时间游玩后如果内存持续增加，保存进度并正常退出游戏，再重新启动。需要了解 VR 模式下的额外设置，可以看 <a href="https://czdingyu.cn/illusion/ai-shoujo-vr.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=r49">AI少女 VR 说明</a>；更多作品版本可到 <a href="https://illusiong.com/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=r49">illusiong.com</a> 查看。</p>
+<p>说明：本文介绍的内容均为 PC 版游戏，仅 PC，无手机版。本文与 ILLUSION、ILLGAMES 无隶属关系，游戏名称与相关版权归原厂商及原作者所有。</p>
+</body>
+</html>

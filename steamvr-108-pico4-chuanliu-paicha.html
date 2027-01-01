@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SteamVR 提示错误 108、Pico 4 串流识别不到头显的完整排查顺序</title>
+<meta name="description" content="SteamVR 提示错误 108、Pico 4 串流识别不到头显的完整排查顺序">
+<link rel="canonical" href="https://wailianbot1.github.io/czdingyu-cn/steamvr-108-pico4-chuanliu-paicha.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/czdingyu-cn/">资料笔记</a></p>
+<h1>SteamVR 提示错误 108、Pico 4 串流识别不到头显的完整排查顺序</h1>
+<p>在 PC 端玩 VR 游戏时，「SteamVR 发生重大错误 108（未检测到头显）」几乎是所有串流和有线玩家最容易撞上的拦路虎。不管你用的是 Pico 4 无线串流、USB 有线串流，还是其他 PC VR 设备，只要 SteamVR 在启动阶段无法和头显驱动建立握手，后续打开 Honey Select 2、AI 少女、PlayHome 或 MeltyNight VR 都会直接失败。与其盲目重装整个 Steam，不如按由浅入深的顺序把常见诱因一次排清。完整的设备连接步骤可以对照 <a href="https://czdingyu.cn/guide/pico4-steamvr.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=r54">Pico 4 与 SteamVR 串流配置专页</a>。</p>
+<h2>一、先确认不是串流驱动被禁用或安全模式拦截</h2>
+<p>错误 108 最常见的原因，其实是 SteamVR 上一次异常闪退后自动把第三方串流驱动标记为「已屏蔽」，导致下次启动时根本不加载 Pico 串流插件或 Virtual Desktop 驱动。排查方法很简单：</p><ol><li>打开 SteamVR 左上角菜单，进入「设置」→「启动/关闭」→「管理加载项」，检查当前使用的串流驱动是否处于关闭状态，如果被屏蔽就重新打开并重启 SteamVR。</li><li>如果 SteamVR 弹窗提示已进入安全模式，不要直接忽略，必须点击解除安全模式后再重启，否则所有串流插件都会被跳过。</li><li>核对系统后台进程：先彻底退出 SteamVR 与串流 PC 端，打开任务管理器结束残留的 <code>vrserver.exe</code>、<code>vrcompositor.exe</code> 和 <code>vrmonitor.exe</code>，再按「先开串流软件连好头显 → 再由串流端拉起 SteamVR」的顺序启动。</li></ol>
+<h2>二、有线串流的 USB 供电与显卡直连排查</h2>
+<p>使用 USB 线连接电脑时，错误 108 经常和主板接口供电不足或转接扩展坞有关。尽量把数据线直接插在机箱背板主板的蓝色或红色 USB 3.0 以上接口，避免经过机箱前置面板和无源分线器。在 Windows 设备管理器中展开「通用串行总线控制器」，取消勾选相关根集线器的「允许计算机关闭此设备以节约电源」，防止休眠策略中途断开通信。</p>
+<p>笔记本玩家还要额外留意双显卡切换问题：如果核显接管了串流编码器或 SteamVR 进程，很容易在握手阶段直接报 108。请在 Windows 图形设置里把串流主程序和 <code>vrserver.exe</code> 统一指定为「高性能独立显卡」。</p>
+<h2>三、无线串流防火墙放行与局域网隔离</h2>
+<p>无线串流连不上头显时，八成卡在局域网互通或防火墙拦截。确认电脑与头显处在同一个路由器网段下，关闭路由器的「AP 隔离」功能，并将 Windows 当前网络配置文件从「公用」切回「专用」。如果电脑上开启了代理工具或虚拟网卡，请确认本地局域网段（如 <code>192.168.x.x</code>）已加入直连白名单，避免串流发现广播包被错误转发。</p>
+<p>此外，如果你之前在电脑上装过多个不同品牌的头显驱动或旧版串流工具，残留的注册表路径和旧驱动目录往往会让 SteamVR 在启动初始化时反复读取到已经卸载的无效设备，从而触发持续性 108 报错。此时可以打开 SteamVR 设置里的开发者选项，执行一次「移除所有 SteamVR USB 设备」，重启电脑后再只启动当前正在使用的那一款串流程序，让系统重新写入干净的设备握手记录。</p>
+<h2>四、头显连上后各类 PC VR 游戏的联动排错</h2>
+<p>解决错误 108 让 SteamVR 图标全部变绿之后，如果进具体游戏还遇到画面或按键异常，可以按作品分类继续核对：
+- 遇到进游戏白屏、黑屏或启动器无响应，参考 <a href="https://czdingyu.cn/illusion/hs2-vr-baiping.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=r54">HS2 VR 白屏与启动修复</a>。
+- 遇到手柄无法操控菜单或视角偏移，参考 <a href="https://czdingyu.cn/illusion/hs2-vr-caozuo.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=r54">HS2 VR 控制器配置指南</a> 与 <a href="https://czdingyu.cn/meltynight/meltynight-vr-caozuo.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=r54">MeltyNight VR 操作与绑定排查</a>。
+- 想了解同类型 PC 端 VR 作品的硬件要求与兼容清单，可查阅 <a href="https://czdingyu.cn/doujin-vr/vr-xuni-nvyou.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=r54">VR 虚拟女友类作品专题</a> 和 <a href="https://czdingyu.cn/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=r54">定域VR首页导航</a>。</p>
+<p>如需查找完整整理的 PC 端整合资源与版本索引，可前往 <a href="https://illusiong.com/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=r54">主站资源库</a> 查看。</p>
+<hr />
+<p>免责说明：本文为 PC VR 串流排错记录，与 ILLUSION、ILLGAMES 无隶属关系；涉及的全部作品仅 PC，没有手机版。</p>
+</body>
+</html>
